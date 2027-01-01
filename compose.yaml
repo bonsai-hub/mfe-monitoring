@@ -1,0 +1,29 @@
+# Service mfe-monitoring sur bonsai. Dashboard servi par la passerelle (infra-edge) sous /monitoring/.
+# Réseau edge uniquement : le front n'a ni base ni secret, et joint l'API par le réseau edge.
+
+name: mfe-monitoring
+
+services:
+  app:
+    build: .
+    image: mfe-monitoring:latest
+    container_name: mfe-monitoring
+    restart: unless-stopped
+    networks:
+      - edge
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/healthz']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+networks:
+  edge:
+    external: true
+    name: edge
