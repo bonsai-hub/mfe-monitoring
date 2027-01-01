@@ -23,9 +23,12 @@ jobs:
     uses: bonsai-hub/templates/.github/workflows/deploy.yml@main
     with:
       depot: mfe-monitoring
+      front_nom: monitoring
+      front_entree: /monitoring/remoteEntry.json
     secrets:
       TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
       DEPLOY_HOST_FINGERPRINT: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
       DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      REGISTRE_TOKEN: ${{ secrets.REGISTRE_TOKEN }}
