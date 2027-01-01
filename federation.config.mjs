@@ -7,7 +7,7 @@ export default withNativeFederation({
   name: 'monitoring',
 
   exposes: {
-    './Component': './src/app/app.component.ts',
+    './Page': './src/app/features/dashboard/dashboard.page.ts',
   },
 
   //shareScope: autoShareScope({level: 'minor'}),
