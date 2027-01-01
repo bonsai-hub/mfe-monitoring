@@ -1,7 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { BhLayout } from '@bonsai-hub/design-system';
 import { catchError, map, of, startWith, switchMap, timeout, timer } from 'rxjs';
 import { formatDebit, formatPourcent } from '../../core/format/format';
 import { MachineApi } from '../../core/machine/machine.api';
@@ -21,45 +20,40 @@ export const DELAI_LECTURE_MS = 8_000;
 @Component({
   selector: 'bm-dashboard-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BhLayout, DatePipe],
+  imports: [DatePipe],
   template: `
-    <bh-layout>
-      <span bhLayoutBrand>monitoring</span>
-      <span bhLayoutTitle>Machine</span>
-      <section class="dashboard">
-        <h1>Machine</h1>
-        @if (snapshot(); as s) {
-          <div class="cartes">
-            <article class="carte">
-              <h2>Processeur</h2>
-              <p class="valeur">{{ formatPourcent(s.cpuPercent) }}</p>
-            </article>
-            <article class="carte">
-              <h2>Mémoire</h2>
-              <p class="valeur">{{ formatPourcent(s.memoryPercent) }}</p>
-            </article>
-            <article class="carte">
-              <h2>Disque racine</h2>
-              <p class="valeur">{{ formatPourcent(s.diskPercent) }}</p>
-            </article>
-            <article class="carte">
-              <h2>Réseau (réception)</h2>
-              <p class="valeur">{{ formatDebit(s.networkBytesPerSecond) }}</p>
-            </article>
-          </div>
-          <p class="mesure">
-            Mesuré à {{ s.takenAt | date: 'HH:mm:ss' }}, actualisé toutes les 10 secondes.
-          </p>
-        } @else if (erreur()) {
-          <p role="alert">
-            Les métriques sont indisponibles pour le moment. Nouvel essai automatique.
-          </p>
-        } @else {
-          <p>Chargement des métriques…</p>
-        }
-      </section>
-      <span bhLayoutFooter>bonsai · monitoring</span>
-    </bh-layout>
+    <section class="dashboard">
+      <h1>Machine</h1>
+      @if (snapshot(); as s) {
+        <div class="cartes">
+          <article class="carte">
+            <h2>Processeur</h2>
+            <p class="valeur">{{ formatPourcent(s.cpuPercent) }}</p>
+          </article>
+          <article class="carte">
+            <h2>Mémoire</h2>
+            <p class="valeur">{{ formatPourcent(s.memoryPercent) }}</p>
+          </article>
+          <article class="carte">
+            <h2>Disque racine</h2>
+            <p class="valeur">{{ formatPourcent(s.diskPercent) }}</p>
+          </article>
+          <article class="carte">
+            <h2>Réseau (réception)</h2>
+            <p class="valeur">{{ formatDebit(s.networkBytesPerSecond) }}</p>
+          </article>
+        </div>
+        <p class="mesure">
+          Mesuré à {{ s.takenAt | date: 'HH:mm:ss' }}, actualisé toutes les 10 secondes.
+        </p>
+      } @else if (erreur()) {
+        <p role="alert">
+          Les métriques sont indisponibles pour le moment. Nouvel essai automatique.
+        </p>
+      } @else {
+        <p>Chargement des métriques…</p>
+      }
+    </section>
   `,
   styles: `
     .dashboard {

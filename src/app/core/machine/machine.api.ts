@@ -4,14 +4,14 @@ import type { Observable } from 'rxjs';
 import type { MachineSnapshot } from './machine.model';
 
 /**
- * Accès à l'API de monitoring. L'adresse est relative : elle se résout sous la base
- * `/monitoring/`, et la passerelle la transmet à `msrv-monitoring` (voir nginx.conf).
+ * Accès à l'API de monitoring. L'adresse est absolue (`/monitoring/api/…`) : le dashboard peut être
+ * chargé par le shell sur une autre page, et la passerelle la transmet à `msrv-monitoring` (voir nginx.conf).
  */
 @Injectable({ providedIn: 'root' })
 export class MachineApi {
   private readonly http = inject(HttpClient);
 
   lire(): Observable<MachineSnapshot> {
-    return this.http.get<MachineSnapshot>('api/machine/metrics');
+    return this.http.get<MachineSnapshot>('/monitoring/api/machine/metrics');
   }
 }

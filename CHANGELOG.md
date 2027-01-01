@@ -4,6 +4,13 @@ Toutes les évolutions notables de ce projet sont documentées ici.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit le [versionnement sémantique](https://semver.org/lang/fr/).
 
+## [0.2.0] - 2027-01-01
+
+### Modifié
+
+- La page du dashboard est exposée par Native Federation (module `./Page`) : le shell la charge à la route `/monitoring`. Le remote garde sa coquille autonome sur `/monitoring/`.
+- L'appel API utilise un chemin absolu (`/monitoring/api/machine/metrics`), valable quelle que soit la page où le dashboard est affiché.
+
 ## [0.1.1] - 2027-01-01
 
 ### Ajouté
