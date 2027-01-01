@@ -22,7 +22,7 @@ describe('MachineApi', () => {
     TestBed.resetTestingModule();
   });
 
-  it('lit les métriques sur l’adresse relative de l’API', () => {
+  it('lit les métriques sur l’adresse absolue de l’API', () => {
     const attendu: MachineSnapshot = {
       cpuPercent: 15.7,
       memoryPercent: 19.2,
@@ -33,7 +33,7 @@ describe('MachineApi', () => {
     let recu: MachineSnapshot | undefined;
 
     api.lire().subscribe((snapshot) => (recu = snapshot));
-    http.expectOne('api/machine/metrics').flush(attendu);
+    http.expectOne('/monitoring/api/machine/metrics').flush(attendu);
 
     expect(recu).toEqual(attendu);
   });
